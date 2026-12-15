@@ -1,0 +1,1830 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/algebrapath.owl"
+         xmlns="http://example.org/algebrapath.owl#">
+
+<owl:Ontology rdf:about="http://example.org/algebrapath.owl">
+  <rdfs:comment xml:lang="en">AlgebraPath: ontology for an adaptive ITS on solving linear equations in one unknown (KS3).</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="#Topic"/>
+  <owl:inverseOf rdf:resource="#isPrerequisiteOf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="#Topic"/>
+  <owl:inverseOf rdf:resource="#hasPrerequisite"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#belongsToTopic">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Topic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDifficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#DifficultyLevel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresSkill">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDistractor">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Distractor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#indicatesMisconception">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Distractor"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#affectsSkill">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#commonIn">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Topic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHint">
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#developsSkill">
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#involvesConcept">
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="#MathematicalConcept"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#equationText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#distractorValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Distractor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#workingShown">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Distractor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#feedbackText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#topicOrder">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#workedExample">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Topic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyRank">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DifficultyLevel"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#MathematicalConcept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Variable">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Coefficient">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Constant">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Term">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Expression">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Equation">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LinearEquation">
+  <rdfs:subClassOf rdf:resource="#Equation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CurriculumElement">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Topic">
+  <rdfs:subClassOf rdf:resource="#CurriculumElement"/>
+  <owl:disjointWith rdf:resource="#Skill"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OneStepTopic">
+  <rdfs:subClassOf rdf:resource="#Topic"/>
+  <owl:disjointWith rdf:resource="#MultiStepTopic"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MultiStepTopic">
+  <rdfs:subClassOf rdf:resource="#Topic"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EntryTopic">
+  <rdfs:subClassOf rdf:resource="#Topic"/>
+  <rdfs:comment xml:lang="en">Asserted (not defined): under the open-world assumption 'has no prerequisite' cannot be inferred, so the application checks it under a closed-world view.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Skill">
+  <rdfs:subClassOf rdf:resource="#CurriculumElement"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Question">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Distractor">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment xml:lang="en">A predicted wrong answer to a question, linked to the misconception that produces it.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProceduralMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <owl:disjointWith rdf:resource="#ConceptualMisconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ConceptualMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DifficultyLevel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment xml:lang="en">Intentionally empty: learner data is kept outside the ontology (privacy).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedTopic">
+  <rdfs:subClassOf rdf:resource="#Topic"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Topic"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasPrerequisite"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Topic"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#hasPrerequisite"/>
+                  <owl:someValuesFrom rdf:resource="#Topic"/>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="en">Inferred: a topic whose prerequisite itself has a prerequisite.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MultiSkillQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#requiresSkill"/>
+          <owl:onClass rdf:resource="#Skill"/>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="en">Inferred: a question that requires at least three distinct skills.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ChallengeQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDifficulty"/>
+          <owl:hasValue rdf:resource="#Hard"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="en">Inferred: a question of Hard difficulty.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DiagnosticQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDistractor"/>
+          <owl:someValuesFrom rdf:resource="#Distractor"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="en">Inferred: a question with at least one diagnostic distractor.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#BracketQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#requiresSkill"/>
+          <owl:hasValue rdf:resource="#Skill_ExpandBrackets"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="en">Inferred: a question that requires expanding brackets.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SignRelatedMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Misconception"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#affectsSkill"/>
+          <owl:hasValue rdf:resource="#Skill_HandleNegatives"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment xml:lang="en">Inferred: a misconception affecting the handling of negatives.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Easy">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyRank>
+  <rdfs:label xml:lang="en">Easy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Medium">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyRank>
+  <rdfs:label xml:lang="en">Medium</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hard">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyRank>
+  <rdfs:label xml:lang="en">Hard</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Skill_InverseOperations">
+  <rdf:type rdf:resource="#Skill"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undo an operation by applying its inverse to both sides.</description>
+  <rdfs:label xml:lang="en">Use inverse operations</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Skill_HandleNegatives">
+  <rdf:type rdf:resource="#Skill"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work correctly with negative numbers and subtraction when rearranging.</description>
+  <rdfs:label xml:lang="en">Handle negative numbers</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Skill_ExpandBrackets">
+  <rdf:type rdf:resource="#Skill"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply every term inside a bracket by the factor outside.</description>
+  <rdfs:label xml:lang="en">Expand brackets</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Skill_CollectLikeTerms">
+  <rdf:type rdf:resource="#Skill"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gather x-terms on one side and constants on the other.</description>
+  <rdfs:label xml:lang="en">Collect like terms</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Skill_DivideByCoefficient">
+  <rdf:type rdf:resource="#Skill"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Isolate x by dividing both sides by its coefficient.</description>
+  <rdfs:label xml:lang="en">Divide by the coefficient</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Skill_CheckBySubstitution">
+  <rdf:type rdf:resource="#Skill"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verify a solution by substituting it back into the equation.</description>
+  <rdfs:label xml:lang="en">Check by substitution</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Variable">
+  <rdf:type rdf:resource="#Variable"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An unknown quantity, written as a letter such as x.</description>
+  <rdfs:label xml:lang="en">Variable</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Coefficient">
+  <rdf:type rdf:resource="#Coefficient"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The number that multiplies a variable, e.g. 3 in 3x.</description>
+  <rdfs:label xml:lang="en">Coefficient</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Constant">
+  <rdf:type rdf:resource="#Constant"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A fixed number in an expression, e.g. 5 in 3x + 5.</description>
+  <rdfs:label xml:lang="en">Constant</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Term">
+  <rdf:type rdf:resource="#Term"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A single number, variable, or product of them, separated by + or −.</description>
+  <rdfs:label xml:lang="en">Term</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Expression">
+  <rdf:type rdf:resource="#Expression"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A combination of terms without an equals sign, e.g. 2(x + 3).</description>
+  <rdfs:label xml:lang="en">Expression</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_LinearEquation">
+  <rdf:type rdf:resource="#LinearEquation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A statement that two expressions of degree one in x are equal.</description>
+  <rdfs:label xml:lang="en">Linear equation</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_OneStepAddSub">
+  <rdf:type rdf:resource="#OneStepTopic"/>
+  <rdf:type rdf:resource="#EntryTopic"/>
+  <developsSkill rdf:resource="#Skill_HandleNegatives"/>
+  <developsSkill rdf:resource="#Skill_CheckBySubstitution"/>
+  <developsSkill rdf:resource="#Skill_InverseOperations"/>
+  <involvesConcept rdf:resource="#Concept_Variable"/>
+  <involvesConcept rdf:resource="#Concept_LinearEquation"/>
+  <involvesConcept rdf:resource="#Concept_Constant"/>
+  <hasHint rdf:resource="#Hint_OneStepAddSub_1"/>
+  <hasHint rdf:resource="#Hint_OneStepAddSub_2"/>
+  <hasHint rdf:resource="#Hint_OneStepAddSub_3"/>
+  <isPrerequisiteOf rdf:resource="#Topic_Brackets"/>
+  <isPrerequisiteOf rdf:resource="#Topic_BothSides"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</topicOrder>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solve x + 7 = 12.
+Step 1: 7 is added to x, so do the inverse: subtract 7 from both sides.
+Step 2: x + 7 − 7 = 12 − 7, so x = 5.
+Check: 5 + 7 = 12 ✓</workedExample>
+  <rdfs:label xml:lang="en">One-step equations: adding and subtracting</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepAddSub_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What has been done to x? Which operation would undo it?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <rdfs:label xml:lang="en">One-step equations: adding and subtracting: hint 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepAddSub_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Whatever you do to one side, do to the other. If a number is added to x, subtract it from both sides.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <rdfs:label xml:lang="en">One-step equations: adding and subtracting: hint 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepAddSub_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: for x + 7 = 12, subtract 7 from both sides: x = 12 − 7. Now do the same with your numbers.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <rdfs:label xml:lang="en">One-step equations: adding and subtracting: hint 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_OneStepMulDiv">
+  <rdf:type rdf:resource="#OneStepTopic"/>
+  <rdf:type rdf:resource="#EntryTopic"/>
+  <developsSkill rdf:resource="#Skill_CheckBySubstitution"/>
+  <developsSkill rdf:resource="#Skill_InverseOperations"/>
+  <developsSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <involvesConcept rdf:resource="#Concept_Coefficient"/>
+  <involvesConcept rdf:resource="#Concept_Variable"/>
+  <involvesConcept rdf:resource="#Concept_LinearEquation"/>
+  <hasHint rdf:resource="#Hint_OneStepMulDiv_1"/>
+  <hasHint rdf:resource="#Hint_OneStepMulDiv_2"/>
+  <hasHint rdf:resource="#Hint_OneStepMulDiv_3"/>
+  <isPrerequisiteOf rdf:resource="#Topic_Brackets"/>
+  <isPrerequisiteOf rdf:resource="#Topic_BothSides"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</topicOrder>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solve 4x = 28.
+Step 1: 4x means 4 × x. Undo multiplying by dividing.
+Step 2: divide both sides by 4: x = 28 ÷ 4 = 7.
+Check: 4 × 7 = 28 ✓
+For x/3 = 5, undo dividing by multiplying both sides by 3: x = 15.</workedExample>
+  <rdfs:label xml:lang="en">One-step equations: multiplying and dividing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepMulDiv_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is x being multiplied or divided? What is the opposite operation?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <rdfs:label xml:lang="en">One-step equations: multiplying and dividing: hint 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepMulDiv_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">If x is multiplied by a number, divide both sides by that number. If x is divided by a number, multiply both sides by it.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <rdfs:label xml:lang="en">One-step equations: multiplying and dividing: hint 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepMulDiv_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: 4x = 28 → x = 28 ÷ 4. x/3 = 5 → x = 5 × 3. The answer can be a fraction.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <rdfs:label xml:lang="en">One-step equations: multiplying and dividing: hint 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_TwoStep">
+  <rdf:type rdf:resource="#MultiStepTopic"/>
+  <developsSkill rdf:resource="#Skill_HandleNegatives"/>
+  <developsSkill rdf:resource="#Skill_CheckBySubstitution"/>
+  <developsSkill rdf:resource="#Skill_InverseOperations"/>
+  <developsSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <involvesConcept rdf:resource="#Concept_Term"/>
+  <involvesConcept rdf:resource="#Concept_Variable"/>
+  <involvesConcept rdf:resource="#Concept_Coefficient"/>
+  <involvesConcept rdf:resource="#Concept_LinearEquation"/>
+  <involvesConcept rdf:resource="#Concept_Constant"/>
+  <hasHint rdf:resource="#Hint_TwoStep_1"/>
+  <hasHint rdf:resource="#Hint_TwoStep_2"/>
+  <hasHint rdf:resource="#Hint_TwoStep_3"/>
+  <hasPrerequisite rdf:resource="#Topic_OneStepAddSub"/>
+  <hasPrerequisite rdf:resource="#Topic_OneStepMulDiv"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</topicOrder>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solve 3x + 4 = 19.
+Step 1: remove the constant first: subtract 4 from both sides → 3x = 15.
+Step 2: divide both sides by 3 → x = 5.
+Check: 3 × 5 + 4 = 19 ✓</workedExample>
+  <rdfs:label xml:lang="en">Two-step equations</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStep_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which number is furthest from x? Deal with that one first.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <rdfs:label xml:lang="en">Two-step equations: hint 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStep_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">First add or subtract to get the x-term on its own, then divide by the coefficient.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <rdfs:label xml:lang="en">Two-step equations: hint 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStep_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: 3x + 4 = 19 → 3x = 19 − 4 = 15 → x = 15 ÷ 3. Follow the same two steps.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <rdfs:label xml:lang="en">Two-step equations: hint 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_Brackets">
+  <rdf:type rdf:resource="#MultiStepTopic"/>
+  <developsSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <developsSkill rdf:resource="#Skill_HandleNegatives"/>
+  <developsSkill rdf:resource="#Skill_CheckBySubstitution"/>
+  <developsSkill rdf:resource="#Skill_InverseOperations"/>
+  <developsSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <involvesConcept rdf:resource="#Concept_Variable"/>
+  <involvesConcept rdf:resource="#Concept_Expression"/>
+  <involvesConcept rdf:resource="#Concept_Coefficient"/>
+  <involvesConcept rdf:resource="#Concept_LinearEquation"/>
+  <involvesConcept rdf:resource="#Concept_Constant"/>
+  <hasHint rdf:resource="#Hint_Brackets_1"/>
+  <hasHint rdf:resource="#Hint_Brackets_2"/>
+  <hasHint rdf:resource="#Hint_Brackets_3"/>
+  <hasPrerequisite rdf:resource="#Topic_TwoStep"/>
+  <rdf:type rdf:resource="#AdvancedTopic"/>
+  <hasPrerequisite rdf:resource="#Topic_OneStepAddSub"/>
+  <hasPrerequisite rdf:resource="#Topic_OneStepMulDiv"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</topicOrder>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solve 3(x + 2) = 24.
+Step 1: expand: 3 × x + 3 × 2 → 3x + 6 = 24.
+Step 2: subtract 6 from both sides → 3x = 18.
+Step 3: divide by 3 → x = 6.
+Check: 3(6 + 2) = 24 ✓</workedExample>
+  <rdfs:label xml:lang="en">Equations with brackets</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_Brackets_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does the number in front of the bracket do to each term inside?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <rdfs:label xml:lang="en">Equations with brackets: hint 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_Brackets_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Expand the bracket first: multiply every term inside by the number outside. Then solve the two-step equation.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <rdfs:label xml:lang="en">Equations with brackets: hint 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_Brackets_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: 3(x + 2) = 24 → 3x + 6 = 24 → 3x = 18 → x = 18 ÷ 3. Watch the sign of the second term.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <rdfs:label xml:lang="en">Equations with brackets: hint 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_BothSides">
+  <rdf:type rdf:resource="#MultiStepTopic"/>
+  <developsSkill rdf:resource="#Skill_HandleNegatives"/>
+  <developsSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <developsSkill rdf:resource="#Skill_CheckBySubstitution"/>
+  <developsSkill rdf:resource="#Skill_InverseOperations"/>
+  <developsSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <involvesConcept rdf:resource="#Concept_Term"/>
+  <involvesConcept rdf:resource="#Concept_Variable"/>
+  <involvesConcept rdf:resource="#Concept_Coefficient"/>
+  <involvesConcept rdf:resource="#Concept_LinearEquation"/>
+  <involvesConcept rdf:resource="#Concept_Constant"/>
+  <hasHint rdf:resource="#Hint_BothSides_1"/>
+  <hasHint rdf:resource="#Hint_BothSides_2"/>
+  <hasHint rdf:resource="#Hint_BothSides_3"/>
+  <hasPrerequisite rdf:resource="#Topic_TwoStep"/>
+  <rdf:type rdf:resource="#AdvancedTopic"/>
+  <hasPrerequisite rdf:resource="#Topic_OneStepAddSub"/>
+  <hasPrerequisite rdf:resource="#Topic_OneStepMulDiv"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</topicOrder>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solve 5x + 3 = 2x + 18.
+Step 1: subtract 2x from both sides → 3x + 3 = 18.
+Step 2: subtract 3 from both sides → 3x = 15.
+Step 3: divide by 3 → x = 5.
+Check: 5 × 5 + 3 = 28 and 2 × 5 + 18 = 28 ✓</workedExample>
+  <rdfs:label xml:lang="en">Equations with the unknown on both sides</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_BothSides_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Can you get all the x-terms onto one side?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <rdfs:label xml:lang="en">Equations with the unknown on both sides: hint 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_BothSides_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subtract the smaller x-term from both sides, so x appears only once. Then you have a two-step equation.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <rdfs:label xml:lang="en">Equations with the unknown on both sides: hint 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_BothSides_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: 5x + 3 = 2x + 18 → 3x + 3 = 18 → 3x = 15 → x = 15 ÷ 3.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <rdfs:label xml:lang="en">Equations with the unknown on both sides: hint 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SignChangeOmitted">
+  <rdf:type rdf:resource="#ProceduralMisconception"/>
+  <affectsSkill rdf:resource="#Skill_HandleNegatives"/>
+  <affectsSkill rdf:resource="#Skill_InverseOperations"/>
+  <commonIn rdf:resource="#Topic_OneStepAddSub"/>
+  <commonIn rdf:resource="#Topic_BothSides"/>
+  <commonIn rdf:resource="#Topic_TwoStep"/>
+  <commonIn rdf:resource="#Topic_Brackets"/>
+  <rdf:type rdf:resource="#SignRelatedMisconception"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It looks like a number moved to the other side of the equals sign but kept its sign. Remember the balance: if you take 5 away from one side, you must take 5 away from the other side too. '+ 5' on the left becomes '− 5' on the right.</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner transposes a term across '=' without applying the inverse operation.</description>
+  <rdfs:label xml:lang="en">Moved a term without changing its sign</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CollectedWithWrongSign">
+  <rdf:type rdf:resource="#ProceduralMisconception"/>
+  <affectsSkill rdf:resource="#Skill_HandleNegatives"/>
+  <affectsSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <commonIn rdf:resource="#Topic_BothSides"/>
+  <rdf:type rdf:resource="#SignRelatedMisconception"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When you move an x-term to the other side, its sign changes too. To get rid of '2x' on the right, subtract 2x from both sides, so the x-terms are taken away, not added.</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner adds the x-coefficients instead of subtracting when collecting x on one side.</description>
+  <rdfs:label xml:lang="en">Collected x-terms with the wrong sign</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SubtractedCoefficient">
+  <rdf:type rdf:resource="#ProceduralMisconception"/>
+  <affectsSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <commonIn rdf:resource="#Topic_OneStepMulDiv"/>
+  <commonIn rdf:resource="#Topic_TwoStep"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'3x' means 3 multiplied by x. To undo a multiplication you divide, so divide both sides by 3 rather than taking 3 away.</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner treats the coefficient as an added term and subtracts it.</description>
+  <rdfs:label xml:lang="en">Subtracted the coefficient instead of dividing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DividedWrongWayRound">
+  <rdf:type rdf:resource="#ProceduralMisconception"/>
+  <affectsSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <commonIn rdf:resource="#Topic_OneStepMulDiv"/>
+  <commonIn rdf:resource="#Topic_TwoStep"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You divided the coefficient by the number, but it is the other way round. If 3x = 15, then x = 15 ÷ 3. The number goes on top, the coefficient underneath.</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner computes coefficient ÷ constant instead of constant ÷ coefficient.</description>
+  <rdfs:label xml:lang="en">Divided the wrong way round</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PartialBracketExpansion">
+  <rdf:type rdf:resource="#ProceduralMisconception"/>
+  <affectsSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <commonIn rdf:resource="#Topic_Brackets"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The number outside the bracket multiplies everything inside it. 2(x + 3) is 2x + 6, not 2x + 3. Try drawing arrows from the 2 to each term inside.</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner multiplies the first term inside the bracket but not the second.</description>
+  <rdfs:label xml:lang="en">Multiplied only the first term in the bracket</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WrongInverseOperation">
+  <rdf:type rdf:resource="#ProceduralMisconception"/>
+  <affectsSkill rdf:resource="#Skill_InverseOperations"/>
+  <commonIn rdf:resource="#Topic_OneStepMulDiv"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x/3 means x divided by 3. To undo a division you multiply, so multiply both sides by 3.</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner applies the operation shown rather than its inverse.</description>
+  <rdfs:label xml:lang="en">Used the same operation instead of its inverse</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EqualsAsAnswerSign">
+  <rdf:type rdf:resource="#ConceptualMisconception"/>
+  <affectsSkill rdf:resource="#Skill_InverseOperations"/>
+  <commonIn rdf:resource="#Topic_OneStepAddSub"/>
+  <commonIn rdf:resource="#Topic_OneStepMulDiv"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The equals sign means both sides balance, not 'here comes the answer'. The number on the right is what the whole left side is worth. Ask: what value of x makes both sides equal?</feedbackText>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner reads '=' as an operator announcing a result instead of a statement of balance.</description>
+  <rdfs:label xml:lang="en">Treated '=' as 'the answer comes next'</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepAddSub"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D1_Q1"/>
+  <hasDistractor rdf:resource="#D2_Q1"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 4 = 9</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q1: x + 4 = 9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepAddSub"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D3_Q2"/>
+  <hasDistractor rdf:resource="#D4_Q2"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 7 = 15</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8</correctAnswer>
+  <rdfs:label xml:lang="en">Q2: x + 7 = 15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepAddSub"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D5_Q3"/>
+  <hasDistractor rdf:resource="#D6_Q3"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x − 6 = 11</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17</correctAnswer>
+  <rdfs:label xml:lang="en">Q3: x − 6 = 11</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q4">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepAddSub"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D7_Q4"/>
+  <hasDistractor rdf:resource="#D8_Q4"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 12 = 30</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18</correctAnswer>
+  <rdfs:label xml:lang="en">Q4: x + 12 = 30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q5">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepAddSub"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D9_Q5"/>
+  <hasDistractor rdf:resource="#D10_Q5"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 9 = 4</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-5</correctAnswer>
+  <rdfs:label xml:lang="en">Q5: x + 9 = 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q6">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepAddSub"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D11_Q6"/>
+  <hasDistractor rdf:resource="#D12_Q6"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x − 8 = −3</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q6: x − 8 = −3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q7">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepMulDiv"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D13_Q7"/>
+  <hasDistractor rdf:resource="#D14_Q7"/>
+  <hasDistractor rdf:resource="#D15_Q7"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 20</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q7: 4x = 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q8">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepMulDiv"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D16_Q8"/>
+  <hasDistractor rdf:resource="#D17_Q8"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x/3 = 6</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18</correctAnswer>
+  <rdfs:label xml:lang="en">Q8: x/3 = 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q9">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepMulDiv"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D18_Q9"/>
+  <hasDistractor rdf:resource="#D19_Q9"/>
+  <hasDistractor rdf:resource="#D20_Q9"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6x = 42</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7</correctAnswer>
+  <rdfs:label xml:lang="en">Q9: 6x = 42</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q10">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepMulDiv"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <hasDistractor rdf:resource="#D21_Q10"/>
+  <hasDistractor rdf:resource="#D22_Q10"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x/5 = 4</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</correctAnswer>
+  <rdfs:label xml:lang="en">Q10: x/5 = 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q11">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepMulDiv"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D23_Q11"/>
+  <hasDistractor rdf:resource="#D24_Q11"/>
+  <hasDistractor rdf:resource="#D25_Q11"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 18</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9/2</correctAnswer>
+  <rdfs:label xml:lang="en">Q11: 4x = 18</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q12">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_OneStepMulDiv"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D26_Q12"/>
+  <hasDistractor rdf:resource="#D27_Q12"/>
+  <hasDistractor rdf:resource="#D28_Q12"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6x = 15</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5/2</correctAnswer>
+  <rdfs:label xml:lang="en">Q12: 6x = 15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q13">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_TwoStep"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D29_Q13"/>
+  <hasDistractor rdf:resource="#D30_Q13"/>
+  <hasDistractor rdf:resource="#D31_Q13"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x + 5 = 20</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q13: 3x + 5 = 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q14">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_TwoStep"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D32_Q14"/>
+  <hasDistractor rdf:resource="#D33_Q14"/>
+  <hasDistractor rdf:resource="#D34_Q14"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x + 3 = 11</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <rdfs:label xml:lang="en">Q14: 2x + 3 = 11</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q15">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_TwoStep"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D35_Q15"/>
+  <hasDistractor rdf:resource="#D36_Q15"/>
+  <hasDistractor rdf:resource="#D37_Q15"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 4 = 29</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q15: 5x + 4 = 29</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q16">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_TwoStep"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D38_Q16"/>
+  <hasDistractor rdf:resource="#D39_Q16"/>
+  <hasDistractor rdf:resource="#D40_Q16"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x + 7 = 31</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</correctAnswer>
+  <rdfs:label xml:lang="en">Q16: 4x + 7 = 31</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q17">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_TwoStep"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D41_Q17"/>
+  <hasDistractor rdf:resource="#D42_Q17"/>
+  <hasDistractor rdf:resource="#D43_Q17"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x − 7 = 8</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q17: 3x − 7 = 8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q18">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_TwoStep"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D44_Q18"/>
+  <hasDistractor rdf:resource="#D45_Q18"/>
+  <hasDistractor rdf:resource="#D46_Q18"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 12 = 2</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-2</correctAnswer>
+  <rdfs:label xml:lang="en">Q18: 5x + 12 = 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q19">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_Brackets"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D47_Q19"/>
+  <hasDistractor rdf:resource="#D48_Q19"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#BracketQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2(x + 3) = 14</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <rdfs:label xml:lang="en">Q19: 2(x + 3) = 14</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q20">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_Brackets"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D49_Q20"/>
+  <hasDistractor rdf:resource="#D50_Q20"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#BracketQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3(x + 2) = 21</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q20: 3(x + 2) = 21</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q21">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_Brackets"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D51_Q21"/>
+  <hasDistractor rdf:resource="#D52_Q21"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#BracketQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4(x − 1) = 20</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</correctAnswer>
+  <rdfs:label xml:lang="en">Q21: 4(x − 1) = 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q22">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_Brackets"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D53_Q22"/>
+  <hasDistractor rdf:resource="#D54_Q22"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#BracketQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5(x + 3) = 40</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q22: 5(x + 3) = 40</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q23">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_Brackets"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D55_Q23"/>
+  <hasDistractor rdf:resource="#D56_Q23"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#BracketQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3(x − 4) = 6</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</correctAnswer>
+  <rdfs:label xml:lang="en">Q23: 3(x − 4) = 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q24">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_Brackets"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_ExpandBrackets"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D57_Q24"/>
+  <hasDistractor rdf:resource="#D58_Q24"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#BracketQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2(x + 5) = 4</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-3</correctAnswer>
+  <rdfs:label xml:lang="en">Q24: 2(x + 5) = 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q25">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_BothSides"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D59_Q25"/>
+  <hasDistractor rdf:resource="#D60_Q25"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x + 2 = x + 10</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <rdfs:label xml:lang="en">Q25: 3x + 2 = x + 10</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q26">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_BothSides"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <requiresSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D61_Q26"/>
+  <hasDistractor rdf:resource="#D62_Q26"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 1 = 2x + 13</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <rdfs:label xml:lang="en">Q26: 5x + 1 = 2x + 13</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q27">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_BothSides"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D63_Q27"/>
+  <hasDistractor rdf:resource="#D64_Q27"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x + 3 = x + 18</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q27: 4x + 3 = x + 18</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q28">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_BothSides"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <requiresSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D65_Q28"/>
+  <hasDistractor rdf:resource="#D66_Q28"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6x + 5 = 2x + 25</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <rdfs:label xml:lang="en">Q28: 6x + 5 = 2x + 25</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q29">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_BothSides"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D67_Q29"/>
+  <hasDistractor rdf:resource="#D68_Q29"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7x − 4 = 3x + 8</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</correctAnswer>
+  <rdfs:label xml:lang="en">Q29: 7x − 4 = 3x + 8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q30">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#Topic_BothSides"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <requiresSkill rdf:resource="#Skill_HandleNegatives"/>
+  <requiresSkill rdf:resource="#Skill_CollectLikeTerms"/>
+  <requiresSkill rdf:resource="#Skill_InverseOperations"/>
+  <requiresSkill rdf:resource="#Skill_DivideByCoefficient"/>
+  <hasDistractor rdf:resource="#D69_Q30"/>
+  <hasDistractor rdf:resource="#D70_Q30"/>
+  <rdf:type rdf:resource="#DiagnosticQuestion"/>
+  <rdf:type rdf:resource="#MultiSkillQuestion"/>
+  <rdf:type rdf:resource="#ChallengeQuestion"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 9 = 2x − 3</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-4</correctAnswer>
+  <rdfs:label xml:lang="en">Q30: 5x + 9 = 2x − 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D1_Q1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 9 + 4</workingShown>
+  <rdfs:label xml:lang="en">Q1 wrong answer 13</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D2_Q1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 9 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q1 wrong answer 9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D3_Q2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">22</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 15 + 7</workingShown>
+  <rdfs:label xml:lang="en">Q2 wrong answer 22</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D4_Q2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 15 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q2 wrong answer 15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D5_Q3">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 11 − 6</workingShown>
+  <rdfs:label xml:lang="en">Q3 wrong answer 5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D6_Q3">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 11 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q3 wrong answer 11</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D7_Q4">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">42</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 30 + 12</workingShown>
+  <rdfs:label xml:lang="en">Q4 wrong answer 42</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D8_Q4">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">30</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 30 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q4 wrong answer 30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D9_Q5">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 4 + 9</workingShown>
+  <rdfs:label xml:lang="en">Q5 wrong answer 13</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D10_Q5">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 4 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q5 wrong answer 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D11_Q6">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-11</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = -3 − 8</workingShown>
+  <rdfs:label xml:lang="en">Q6 wrong answer -11</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D12_Q6">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = -3 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q6 wrong answer -3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D13_Q7">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">16</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 20 − 4</workingShown>
+  <rdfs:label xml:lang="en">Q7 wrong answer 16</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D14_Q7">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 4 ÷ 20</workingShown>
+  <rdfs:label xml:lang="en">Q7 wrong answer 1/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D15_Q7">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 20 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q7 wrong answer 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D16_Q8">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#WrongInverseOperation"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 6 ÷ 3</workingShown>
+  <rdfs:label xml:lang="en">Q8 wrong answer 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D17_Q8">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 6 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q8 wrong answer 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D18_Q9">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">36</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 42 − 6</workingShown>
+  <rdfs:label xml:lang="en">Q9 wrong answer 36</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D19_Q9">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/7</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 6 ÷ 42</workingShown>
+  <rdfs:label xml:lang="en">Q9 wrong answer 1/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D20_Q9">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">42</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 42 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q9 wrong answer 42</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D21_Q10">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#WrongInverseOperation"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 4 ÷ 5</workingShown>
+  <rdfs:label xml:lang="en">Q10 wrong answer 4/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D22_Q10">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 4 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q10 wrong answer 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D23_Q11">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">14</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 18 − 4</workingShown>
+  <rdfs:label xml:lang="en">Q11 wrong answer 14</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D24_Q11">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/9</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 4 ÷ 18</workingShown>
+  <rdfs:label xml:lang="en">Q11 wrong answer 2/9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D25_Q11">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 18 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q11 wrong answer 18</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D26_Q12">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 15 − 6</workingShown>
+  <rdfs:label xml:lang="en">Q12 wrong answer 9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D27_Q12">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 6 ÷ 15</workingShown>
+  <rdfs:label xml:lang="en">Q12 wrong answer 2/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D28_Q12">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#EqualsAsAnswerSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 15 (the number after '=')</workingShown>
+  <rdfs:label xml:lang="en">Q12 wrong answer 15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D29_Q13">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25/3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 20 + 5</workingShown>
+  <rdfs:label xml:lang="en">Q13 wrong answer 25/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D30_Q13">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 15, then 15 − 3</workingShown>
+  <rdfs:label xml:lang="en">Q13 wrong answer 12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D31_Q13">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 15, then 3 ÷ 15</workingShown>
+  <rdfs:label xml:lang="en">Q13 wrong answer 1/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D32_Q14">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x = 11 + 3</workingShown>
+  <rdfs:label xml:lang="en">Q14 wrong answer 7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D33_Q14">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x = 8, then 8 − 2</workingShown>
+  <rdfs:label xml:lang="en">Q14 wrong answer 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D34_Q14">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/4</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x = 8, then 2 ÷ 8</workingShown>
+  <rdfs:label xml:lang="en">Q14 wrong answer 1/4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D35_Q15">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">33/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = 29 + 4</workingShown>
+  <rdfs:label xml:lang="en">Q15 wrong answer 33/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D36_Q15">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = 25, then 25 − 5</workingShown>
+  <rdfs:label xml:lang="en">Q15 wrong answer 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D37_Q15">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = 25, then 5 ÷ 25</workingShown>
+  <rdfs:label xml:lang="en">Q15 wrong answer 1/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D38_Q16">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19/2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 31 + 7</workingShown>
+  <rdfs:label xml:lang="en">Q16 wrong answer 19/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D39_Q16">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 24, then 24 − 4</workingShown>
+  <rdfs:label xml:lang="en">Q16 wrong answer 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D40_Q16">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/6</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 24, then 4 ÷ 24</workingShown>
+  <rdfs:label xml:lang="en">Q16 wrong answer 1/6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D41_Q17">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 8 + -7</workingShown>
+  <rdfs:label xml:lang="en">Q17 wrong answer 1/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D42_Q17">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 15, then 15 − 3</workingShown>
+  <rdfs:label xml:lang="en">Q17 wrong answer 12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D43_Q17">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 15, then 3 ÷ 15</workingShown>
+  <rdfs:label xml:lang="en">Q17 wrong answer 1/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D44_Q18">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">14/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = 2 + 12</workingShown>
+  <rdfs:label xml:lang="en">Q18 wrong answer 14/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D45_Q18">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SubtractedCoefficient"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-15</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = -10, then -10 − 5</workingShown>
+  <rdfs:label xml:lang="en">Q18 wrong answer -15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D46_Q18">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DividedWrongWayRound"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-1/2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = -10, then 5 ÷ -10</workingShown>
+  <rdfs:label xml:lang="en">Q18 wrong answer -1/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D47_Q19">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x = 14 + 6</workingShown>
+  <rdfs:label xml:lang="en">Q19 wrong answer 10</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D48_Q19">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PartialBracketExpansion"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11/2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x + 3 = 14</workingShown>
+  <rdfs:label xml:lang="en">Q19 wrong answer 11/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D49_Q20">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 21 + 6</workingShown>
+  <rdfs:label xml:lang="en">Q20 wrong answer 9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D50_Q20">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PartialBracketExpansion"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19/3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x + 2 = 21</workingShown>
+  <rdfs:label xml:lang="en">Q20 wrong answer 19/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D51_Q21">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 20 + -4</workingShown>
+  <rdfs:label xml:lang="en">Q21 wrong answer 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D52_Q21">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PartialBracketExpansion"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">21/4</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x − 1 = 20</workingShown>
+  <rdfs:label xml:lang="en">Q21 wrong answer 21/4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D53_Q22">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = 40 + 15</workingShown>
+  <rdfs:label xml:lang="en">Q22 wrong answer 11</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D54_Q22">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PartialBracketExpansion"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">37/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 3 = 40</workingShown>
+  <rdfs:label xml:lang="en">Q22 wrong answer 37/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D55_Q23">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 6 + -12</workingShown>
+  <rdfs:label xml:lang="en">Q23 wrong answer -2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D56_Q23">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PartialBracketExpansion"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10/3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x − 4 = 6</workingShown>
+  <rdfs:label xml:lang="en">Q23 wrong answer 10/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D57_Q24">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x = 4 + 10</workingShown>
+  <rdfs:label xml:lang="en">Q24 wrong answer 7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D58_Q24">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PartialBracketExpansion"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-1/2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x + 5 = 4</workingShown>
+  <rdfs:label xml:lang="en">Q24 wrong answer -1/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D59_Q25">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x = 10 + 2</workingShown>
+  <rdfs:label xml:lang="en">Q25 wrong answer 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D60_Q25">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CollectedWithWrongSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 8</workingShown>
+  <rdfs:label xml:lang="en">Q25 wrong answer 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D61_Q26">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">14/3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 13 + 1</workingShown>
+  <rdfs:label xml:lang="en">Q26 wrong answer 14/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D62_Q26">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CollectedWithWrongSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12/7</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7x = 12</workingShown>
+  <rdfs:label xml:lang="en">Q26 wrong answer 12/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D63_Q27">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 18 + 3</workingShown>
+  <rdfs:label xml:lang="en">Q27 wrong answer 7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D64_Q27">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CollectedWithWrongSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x = 15</workingShown>
+  <rdfs:label xml:lang="en">Q27 wrong answer 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D65_Q28">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15/2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 25 + 5</workingShown>
+  <rdfs:label xml:lang="en">Q28 wrong answer 15/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D66_Q28">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CollectedWithWrongSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5/2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8x = 20</workingShown>
+  <rdfs:label xml:lang="en">Q28 wrong answer 5/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D67_Q29">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x = 8 + -4</workingShown>
+  <rdfs:label xml:lang="en">Q29 wrong answer 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D68_Q29">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CollectedWithWrongSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6/5</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10x = 12</workingShown>
+  <rdfs:label xml:lang="en">Q29 wrong answer 6/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D69_Q30">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SignChangeOmitted"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = -3 + 9</workingShown>
+  <rdfs:label xml:lang="en">Q30 wrong answer 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D70_Q30">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CollectedWithWrongSign"/>
+  <distractorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-12/7</distractorValue>
+  <workingShown rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7x = -12</workingShown>
+  <rdfs:label xml:lang="en">Q30 wrong answer -12/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Topic_OneStepAddSub"/>
+    <rdf:Description rdf:about="#Topic_OneStepMulDiv"/>
+    <rdf:Description rdf:about="#Topic_TwoStep"/>
+    <rdf:Description rdf:about="#Topic_Brackets"/>
+    <rdf:Description rdf:about="#Topic_BothSides"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Skill_InverseOperations"/>
+    <rdf:Description rdf:about="#Skill_HandleNegatives"/>
+    <rdf:Description rdf:about="#Skill_ExpandBrackets"/>
+    <rdf:Description rdf:about="#Skill_CollectLikeTerms"/>
+    <rdf:Description rdf:about="#Skill_DivideByCoefficient"/>
+    <rdf:Description rdf:about="#Skill_CheckBySubstitution"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Easy"/>
+    <rdf:Description rdf:about="#Medium"/>
+    <rdf:Description rdf:about="#Hard"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Variable"/>
+    <rdf:Description rdf:about="#Coefficient"/>
+    <rdf:Description rdf:about="#Constant"/>
+    <rdf:Description rdf:about="#Expression"/>
+    <rdf:Description rdf:about="#Equation"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#MathematicalConcept"/>
+    <rdf:Description rdf:about="#CurriculumElement"/>
+    <rdf:Description rdf:about="#Question"/>
+    <rdf:Description rdf:about="#Distractor"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#LearningResource"/>
+    <rdf:Description rdf:about="#DifficultyLevel"/>
+    <rdf:Description rdf:about="#Learner"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
