@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}My progress{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="row" style="margin-top:0"><h1>Hi {{ L.nickname }}</h1>
+    <a class="btn" href="{{ url_for('practice') }}">{{ 'Keep practising' if L.question_count else 'Start practising' }}</a></div>
+  <p class="muted">{{ L.question_count }} questions answered · current streak {{ L.streak }} · best streak {{ L.best_streak }}
+    {% if current %} · working on <b>{{ topics_meta[current].label }}</b>{% endif %}</p>
+  <h2>Your learning path</h2>
+  <div class="path">
+    {% for s in path %}
+    <div class="step {{ s.state }}">
+      <div class="small muted">Topic {{ loop.index }} · {{ {'mastered':'✓ Mastered','unlocked':'Open','locked':'🔒 Locked'}[s.state] }}</div>
+      <b>{{ s.label }}</b>
+      <div class="bar {{ 'good' if s.state=='mastered' }}" style="margin-top:8px"><i style="width:{{ (s.p*100)|round }}%"></i></div>
+      <div class="small">{{ '%.0f'|format(s.p*100) }}%</div>
+      {% if s.state=='locked' %}<div class="small muted">Needs: {% for p in s.prerequisites %}{{ topics_meta[p].label }}{{ ', ' if not loop.last }}{% endfor %} at 85%</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="grid g2">
+  <div class="card">
+    <h2>Skills I think you have</h2>
+    {% for sid, name, p in skills %}
+    <div class="row"><span>{{ name }}</span><div class="bar {{ 'good' if p>=0.95 }}"><i style="width:{{ (p*100)|round }}%"></i></div><span class="small">{{ '%.0f'|format(p*100) }}%</span></div>
+    {% endfor %}
+    <p class="small muted">These are estimates from your answers (Bayesian Knowledge Tracing). If one looks wrong, tell your teacher.</p>
+  </div>
+  <div class="card">
+    <h2>Mistake patterns I have noticed</h2>
+    {% if mistakes %}
+      <table>{% for m, c in mistakes %}<tr><td><b>{{ m.label }}</b><br><span class="small muted">{{ m.kind }} misconception</span></td><td>{{ c }}×</td></tr>{% endfor %}</table>
+    {% else %}<p class="muted">None yet. Keep going!</p>{% endif %}
+    <h2 style="margin-top:18px">Badges</h2>
+    {% for b in L.badges %}<span class="badge">🏅 {{ b }}</span>{% else %}<p class="muted">Badges reward mastery and bouncing back from mistakes, not speed.</p>{% endfor %}
+  </div>
+</div>
+{% if recent %}
+<div class="card">
+  <h2>Recent answers</h2>
+  <table><tr><th>#</th><th>Question</th><th>Your answer</th><th>Result</th><th>Hints</th></tr>
+  {% for h in recent %}<tr><td>{{ h.n }}</td><td>{{ h.question }} · {{ topics_meta[h.topic].label }}</td><td>{{ h.value }}</td>
+    <td>{% if h.correct %}<span class="chip good">Correct</span>{% else %}<span class="chip review">{{ 'Mistake pattern' if h.misconception else 'Wrong' }}</span>{% endif %}</td><td>{{ h.hints }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+<div class="card">
+  <h2>Your data</h2>
+  <p class="small muted">AlgebraPath keeps only your nickname and answers, on this device. You can delete them now.</p>
+  <form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('Delete all your progress?')">
+    <button class="btn danger" type="submit">Delete my progress</button></form>
+</div>
+{% endblock %}

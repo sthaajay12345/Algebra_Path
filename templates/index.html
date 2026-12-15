@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="grid g2">
+  <div class="card">
+    <h1>Learn to solve linear equations</h1>
+    <p class="muted">Practise step by step, from <b>x + 4 = 9</b> to <b>5x + 9 = 2x − 3</b>.
+      AlgebraPath picks questions that suit you, spots common mistakes and explains how to fix them.</p>
+    <form method="post" style="margin-top:18px">
+      <label for="nickname"><b>Choose a nickname</b></label><br>
+      <input type="text" id="nickname" name="nickname" maxlength="16" autocomplete="off"
+             placeholder="e.g. MathsFox" style="margin:8px 0;width:100%" required>
+      <button class="btn" type="submit">Start practising</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>What we store</h2>
+    <ul class="tight">
+      <li>Only your <b>nickname</b> and your answers.</li>
+      <li>Please <b>don't use your real name</b>. Spaces are not allowed, to help with this.</li>
+      <li>Your progress is saved on this computer, not sent anywhere.</li>
+      <li>You can delete everything at any time from <i>My progress</i>.</li>
+    </ul>
+    <h2 style="margin-top:16px">The five topics</h2>
+    <ol class="tight">
+      {% for t in topics_meta.values()|sort(attribute='order') %}<li>{{ t.label }}</li>{% endfor %}
+    </ol>
+  </div>
+</div>
+{% endblock %}

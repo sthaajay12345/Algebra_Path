@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Practise{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="row" style="margin-top:0">
+    <div>
+      <span class="chip {{ 'review' if mode=='review' }}">{{ 'Review' if mode=='review' else ('Extra practice' if mode=='complete' else 'Topic ' ~ topic.order) }}</span>
+      <b style="margin-left:6px">{{ topic.label }}</b>
+      <span class="chip lock" style="margin-left:6px">{{ q.difficulty }}</span>
+    </div>
+    <div class="small muted">Question {{ n }}{% if streak %} · streak {{ streak }} 🔥{% endif %}</div>
+  </div>
+  <div class="row"><span class="small muted">Mastery of this topic</span>
+    <div class="bar {{ 'good' if p>=0.95 }}" title="{{ '%.0f'|format(p*100) }}%"><i style="width:{{ (p*100)|round }}%"></i></div>
+    <span class="small"><b>{{ '%.0f'|format(p*100) }}%</b></span></div>
+
+  <div class="equation" aria-label="Equation">{{ q.equation }}</div>
+  {% if error %}<div class="alert error" style="text-align:center">That doesn't look like a number. Try something like <b>4</b>, <b>−3</b>, <b>7/2</b> or <b>x = 3.5</b>.</div>{% endif %}
+  <form class="answer" method="post" action="{{ url_for('answer') }}">
+    <label for="answer" class="muted" style="align-self:center;font-size:22px">x =</label>
+    <input type="text" id="answer" name="answer" autocomplete="off" autofocus inputmode="text" aria-label="Your answer">
+    <button class="btn" type="submit">Check</button>
+  </form>
+  <p class="small muted" style="text-align:center">You can type whole numbers, negatives, fractions like 7/2 or decimals.</p>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h2>Hints</h2>
+    <p class="small muted">Hints open here so you can still see the equation. Using two or more hints means this answer won't count towards mastery yet.</p>
+    <div id="hints">
+      {% for h in hints_shown %}<div class="hint"><b>Hint {{ h.level }}{% if h.source=='llm' %} (AI tutor){% endif %}:</b> {{ h.text }}</div>{% endfor %}
+    </div>
+    <button class="btn ghost" id="hintbtn" style="margin-top:12px" {% if hints_shown|length >= max_hints %}disabled{% endif %}>
+      {% if hints_shown|length >= max_hints %}No more hints{% else %}Get hint {{ hints_shown|length + 1 }} of {{ max_hints }}{% endif %}</button>
+  </div>
+  <div class="card">
+    <h2>Why this question?</h2>
+    <div class="why">{{ reason }}</div>
+    <p class="small muted" style="margin-top:10px">Skills used: {% for s in q.skills %}{{ skill_names[s] }}{{ ', ' if not loop.last }}{% endfor %}.</p>
+  </div>
+</div>
+<script>
+const btn=document.getElementById('hintbtn'), box=document.getElementById('hints'), max={{ max_hints }};
+btn.addEventListener('click', async()=>{
+  btn.disabled=true;
+  const r=await fetch('{{ url_for('hint') }}',{method:'POST'}); const d=await r.json();
+  if(d.text){const div=document.createElement('div');div.className='hint';
+    const b=document.createElement('b');b.textContent='Hint '+d.level+(d.source==='llm'?' (AI tutor)':'')+': ';
+    div.appendChild(b);div.appendChild(document.createTextNode(d.text));box.appendChild(div);}
+  if(d.done){btn.textContent='No more hints';}else{btn.disabled=false;btn.textContent='Get hint '+(d.level+1)+' of '+max;}
+});
+</script>
+{% endblock %}

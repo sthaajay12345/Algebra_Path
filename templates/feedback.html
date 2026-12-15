@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="muted small">{{ topic.label }}</div>
+  <div class="equation" style="font-size:34px;padding:12px">{{ fb.equation }}</div>
+  {% if fb.correct %}
+    <div class="result ok">✓ Correct! x = {{ fb.answer_text }}</div>
+    {% if fb.hints_used >= 2 %}<p class="muted">Well done for getting there. Because you used {{ fb.hints_used }} hints, try the next one with fewer hints so it counts towards mastery.</p>{% endif %}
+  {% else %}
+    <div class="result no">Not quite. You answered x = {{ fb.given }}</div>
+    {% if fb.misconception %}
+      <div class="misc" style="margin-top:14px">
+        <h3>What might have happened: {{ fb.misconception_label }}</h3>
+        <p class="small muted" style="margin:4px 0">Your answer matches this working: <b>{{ fb.working }}</b></p>
+        <p style="margin:6px 0 0">{{ fb.feedback }}</p>
+      </div>
+      {% if fb.repeated %}
+      <div style="margin-top:14px">
+        <h3>This has happened more than once, so here is a worked example</h3>
+        <div class="worked">{{ fb.worked_example }}</div>
+      </div>
+      {% endif %}
+    {% else %}
+      <p>That isn't one of the common mistakes I know about. Try substituting your answer back into the equation to see whether both sides match.</p>
+    {% endif %}
+    <p style="margin-top:14px">The correct answer is <b>x = {{ fb.answer_text }}</b>.</p>
+  {% endif %}
+
+  <div class="row"><span class="small muted">Topic mastery</span>
+    <div class="bar {{ 'good' if fb.mastery_after>=0.95 }}"><i style="width:{{ (fb.mastery_after*100)|round }}%"></i></div>
+    <span class="small">{{ '%.0f'|format(fb.mastery_before*100) }}% → <b>{{ '%.0f'|format(fb.mastery_after*100) }}%</b></span></div>
+
+  {% for b in fb.new_badges %}<div class="alert info">🏅 New badge: <b>{{ b }}</b></div>{% endfor %}
+  {% for t in fb.newly_unlocked %}<div class="alert info">🔓 New topic unlocked: <b>{{ topics_meta[t].label }}</b></div>{% endfor %}
+  {% if complete %}<div class="alert info">🎉 You have mastered every topic on the path!</div>{% endif %}
+
+  <div style="margin-top:16px;display:flex;gap:10px">
+    <a class="btn" href="{{ url_for('practice') }}" autofocus>Next question →</a>
+    <a class="btn ghost" href="{{ url_for('dashboard') }}">My progress</a>
+  </div>
+</div>
+{% endblock %}

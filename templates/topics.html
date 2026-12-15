@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Topic map{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Topic map</h1>
+  <p class="muted">This page is generated live from the ontology file <code>{{ path }}</code>. Prerequisites marked “inferred” were worked out by the reasoner, not typed in.</p>
+</div>
+<div class="tmap">
+{% for r in rows %}
+  <div class="card">
+    <div class="small muted">Topic {{ r.t.order }}{% for c in r.t.inferred_classes %} · <span class="chip">{{ c }}</span>{% endfor %}
+      {% if r.state %} · <span class="chip {{ 'good' if r.state.state=='mastered' else ('lock' if r.state.state=='locked') }}">{{ r.state.state }}</span>{% endif %}</div>
+    <h2 style="margin-top:6px">{{ r.t.label }}</h2>
+    <p class="small"><b>Needs:</b>
+      {% if r.t.all_prerequisites %}{% for p in r.t.all_prerequisites %}{{ topics_meta[p].label }}{% if p not in r.t.prerequisites %} <i class="muted">(inferred)</i>{% endif %}{{ '; ' if not loop.last }}{% endfor %}
+      {% else %}nothing, it is a starting topic{% endif %}</p>
+    <p class="small"><b>Skills developed:</b> {% for s in r.t.skills %}{{ skill_names[s] }}{{ ', ' if not loop.last }}{% endfor %}</p>
+    <p class="small"><b>Concepts:</b> {{ r.t.concepts|join(', ') }}</p>
+    <p class="small"><b>Questions:</b> {{ r.n_questions }} ({{ r.challenge }} challenge, {{ r.multiskill }} multi-skill)</p>
+    <p class="small"><b>Mistakes it can spot:</b></p>
+    <ul class="tight small">{% for m in r.misconceptions %}<li>{{ m }}</li>{% endfor %}</ul>
+    <details class="small"><summary>Worked example</summary><div class="worked" style="margin-top:6px">{{ r.t.worked_example }}</div></details>
+  </div>
+{% endfor %}
+</div>
+<div class="card small"><b>Sign-related misconceptions (inferred class):</b> {{ sign_related|join(', ') }}</div>
+{% endblock %}

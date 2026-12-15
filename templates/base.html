@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AlgebraPath{% endblock %} · AlgebraPath</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="wrap" style="padding-top:12px;padding-bottom:12px">
+  <a class="logo" href="{{ url_for('index') }}">Algebra<span>Path</span></a>
+  <nav>
+    {% if nickname %}
+    <a href="{{ url_for('practice') }}" class="{{ 'active' if request.endpoint in ('practice','feedback') }}">Practise</a>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">My progress</a>
+    {% endif %}
+    <a href="{{ url_for('topics') }}" class="{{ 'active' if request.endpoint=='topics' }}">Topic map</a>
+    {% if nickname %}<a href="{{ url_for('signout') }}">Sign out ({{ nickname }})</a>{% endif %}
+  </nav>
+</div></header>
+<main class="wrap">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="alert {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>AlgebraPath prototype · content read from the OWL ontology · progress stored on this device only</footer>
+</body>
+</html>
